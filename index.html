@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%232745b8%22%2F%3E%3Cpath%20d%3D%22M13%2048V29h9v19zm15%200V17h9v31zm15%200V8h9v40z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E"><title>DataMudah: Visualisasi Data Pembelajaran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--tx:#16243b;--mu:#5a6b85;--pr:#2745b8;--pl:#e8edff;--bd:#d6deef;--ok:#0f7b52;--no:#c0392b;--ac:#f5a524;--on:#fff;--sh:0 6px 20px rgba(39,69,184,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131d33;--tx:#e9eefb;--mu:#9aa9c7;--pr:#8aa4ff;--pl:#1c2a4d;--bd:#26365c;--ok:#4cc38a;--no:#ff8a7a;--on:#0b1220;--sh:0 6px 20px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131d33;--tx:#e9eefb;--mu:#9aa9c7;--pr:#8aa4ff;--pl:#1c2a4d;--bd:#26365c;--ok:#4cc38a;--no:#ff8a7a;--on:#0b1220;--sh:0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Plus Jakarta Sans",Arial,Helvetica,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#1b2f8f,#2745b8 55%,#0f9d8a);color:#fff;padding:22px 18px 26px;border-radius:0 0 26px 26px}
+header h1{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}header p{margin:4px 0 0;font-size:.82rem;opacity:.9}
+header .hd{width:84px;flex:none;fill:#fff;fill-opacity:.85}header .hd rect:nth-child(2){fill:var(--ac);fill-opacity:1}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg)}
+nav a{display:flex;align-items:center;gap:7px;white-space:nowrap;padding:7px 13px 7px 8px;border-radius:99px;color:var(--tx);text-decoration:none;font-size:.86rem;font-weight:600;background:var(--card);border:1px solid var(--bd)}
+nav a i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pl);color:var(--pr);font-size:.75rem;font-weight:800}
+nav a.on{background:var(--pr);color:var(--on);border-color:var(--pr);box-shadow:var(--sh)}nav a.on i{background:var(--on);color:var(--pr)}
+main{max-width:780px;margin:0 auto;padding:6px 14px 30px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
+h2{margin:.1em 0 .5em;font-size:1.4rem;font-weight:800;color:var(--pr);letter-spacing:-.01em}h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--ac);margin-top:6px}
+h3{margin:.9em 0 .4em;font-size:1.02rem;font-weight:800}
+.mu{color:var(--mu);font-size:.9rem}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:var(--pr);color:var(--on);border:0;border-radius:99px;padding:10px 20px;font-weight:700;cursor:pointer;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-1px);box-shadow:var(--sh)}button:active{transform:none}
+button.alt{background:var(--pl);color:var(--pr);border:1px solid var(--bd)}
+button:disabled{opacity:.5}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+select,input[type=text],textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
+textarea{min-height:70px;margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.row>*{flex:1 1 140px}
+.sc{overflow-x:auto}table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd)}th{background:var(--pl);color:var(--pr)}tr:last-child td{border-bottom:0}tr:nth-child(even) td{background:rgba(120,140,200,.07)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:.92rem;background:var(--pl);border-left:4px solid var(--ac)}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+svg{max-width:100%;height:auto}main svg[role="img"]{display:block;width:100%;margin:0 auto}textarea{width:100%;resize:vertical}button:disabled{cursor:not-allowed}nav{scrollbar-width:thin} @media(max-width:480px){.card{padding:15px}header h1{font-size:1.45rem}header .hd{width:65px}}svg text{fill:var(--tx);font-size:11px;font-family:inherit}
+label.op{display:block;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;margin:6px 0;cursor:pointer;background:var(--bg)}label.op:has(input:checked){border-color:var(--pr);background:var(--pl)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 18px}.steps span{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:var(--pl);font-weight:600;font-size:.9rem}.steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pr);color:var(--on)}
+.hero{background:linear-gradient(135deg,var(--pl),var(--card))}.hero p{font-size:1.05rem}
+footer{max-width:780px;margin:0 auto;padding:0 14px 32px;color:var(--mu);font-size:.8rem;text-align:center}.cp{margin-top:8px}.cp textarea{min-height:110px}
+</style></head><body>
+<header><div><h1>📊 DataMudah</h1><p>Visualisasi Data Pembelajaran · Informatika Fase E · SMAN 5 Makassar · v1.0</p></div><svg class="hd" viewBox="0 0 90 60" aria-hidden="true"><rect x="4" y="34" width="14" height="22" rx="3"/><rect x="26" y="18" width="14" height="38" rx="3"/><rect x="48" y="26" width="14" height="30" rx="3"/><rect x="70" y="6" width="14" height="50" rx="3"/></svg></header>
+<nav id="nav" aria-label="Navigasi pembelajaran"></nav><main id="app"></main><footer>Sumber data: simulasi buatan guru (bukan data nyata, tanpa data pribadi murid). Grafik digambar dengan SVG buatan sendiri tanpa gambar atau pustaka pihak ketiga.<br>© 2026 Muh. Gusnandar Ismail · SMAN 5 Makassar · Boleh dipakai untuk pembelajaran dengan mencantumkan sumber.</footer>
+<script>
+var P=[["beranda","Beranda"],["kenali","Kenali Data"],["pilih","Pilih Grafik"],["buat","Buat Visualisasi"],["tafsir","Baca dan Tafsirkan"],["kuis","Kuis dan Refleksi"]];
+var DS={genre:{n:"Genre buku favorit kelas (simulasi)",k:"Genre",v:"Jumlah murid",L:["Novel","Komik","Sains","Sejarah","Lainnya"],V:[12,9,5,3,6]},
+belajar:{n:"Rata-rata jam belajar per hari (simulasi)",k:"Hari",v:"Jam",L:["Sen","Sel","Rab","Kam","Jum","Sab","Min"],V:[1.5,2,1.8,2.5,2.2,3,1.2]},
+saku:{n:"Pengeluaran uang saku mingguan (simulasi)",k:"Kategori",v:"Rp ribu",L:["Makan","Transport","Pulsa","Tabungan"],V:[50,20,15,15]}};
+var COL=["#4f6df0","#f5a524","#14b8a6","#ef5a6f","#9b6bdf","#38bdf8"];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function tbl(d){return '<div class="sc"><table><tr><th>'+d.k+'</th><th>'+d.v+'</th></tr>'+d.L.map(function(l,i){return '<tr><td>'+l+'</td><td>'+d.V[i]+'</td></tr>'}).join('')+'</table></div>'}
+function chart(t,d,title){var W=420,H=250,L=d.L,V=d.V,mx=Math.max.apply(null,V),titleFit=title.length>52?' textLength="400" lengthAdjust="spacingAndGlyphs"':'',s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'"><text x="'+W/2+'" y="16" text-anchor="middle" style="font-size:13px;font-weight:bold"'+titleFit+'>'+esc(title)+'</text>';
+if(t=="pie"){var tot=V.reduce(function(a,b){return a+b},0),a=-Math.PI/2,cx=110,cy=135,r=88;V.forEach(function(v,i){var b=a+v/tot*2*Math.PI,x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(b),y2=cy+r*Math.sin(b);s+='<path d="M'+cx+','+cy+' L'+x1+','+y1+' A'+r+','+r+' 0 '+(b-a>Math.PI?1:0)+' 1 '+x2+','+y2+'Z" fill="'+COL[i%6]+'" stroke="#fff"/>';s+='<rect x="235" y="'+(60+i*26)+'" width="12" height="12" fill="'+COL[i%6]+'"/><text x="253" y="'+(71+i*26)+'">'+esc(L[i])+' —'+(v/tot*100).toFixed(1).replace(".",",")+'%</text>';a=b});return s+'<text x="210" y="244" text-anchor="middle" style="font-size:10px">Persentase dibulatkan.</text></svg>'}
+var x0=40,y0=210,w=W-60,h=165,top=Math.ceil(mx*1.1),st=w/L.length;
+for(var g=0;g<=4;g++){var yy=y0-h*g/4;s+='<line x1="'+x0+'" x2="'+(W-14)+'" y1="'+yy+'" y2="'+yy+'" stroke="#8aa0b8" stroke-opacity=".35"/><text x="'+(x0-6)+'" y="'+(yy+4)+'" text-anchor="end">'+Math.round(top*g/4*10)/10+'</text>'}
+s+='<text x="'+W/2+'" y="244" text-anchor="middle">'+esc(d.k)+'</text><text transform="translate(10,'+(y0-h/2)+') rotate(-90)" text-anchor="middle">'+esc(d.v)+'</text>';
+var pts=[];L.forEach(function(l,i){var cx=x0+st*i+st/2,bh=h*V[i]/top;s+='<text x="'+cx+'" y="'+(y0+14)+'" text-anchor="middle">'+esc(l)+'</text>';
+if(t=="bar")s+='<rect x="'+(cx-st*.3)+'" y="'+(y0-bh)+'" width="'+st*.6+'" height="'+bh+'" fill="'+COL[0]+'"/><text x="'+cx+'" y="'+(y0-bh-4)+'" text-anchor="middle">'+V[i]+'</text>';
+else{pts.push(cx+','+(y0-bh));s+='<circle cx="'+cx+'" cy="'+(y0-bh)+'" r="4" fill="'+COL[0]+'"/><text x="'+cx+'" y="'+(y0-bh-9)+'" text-anchor="middle">'+V[i]+'</text>'}});
+if(t=="line")s=s.replace('<circle','<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+COL[0]+'" stroke-width="2.5"/><circle');
+return s+'</svg>'}
+var KV=[["Dari tabel data, bagian mana yang paling cocok disebut variabel?",["Judul tabel","Kolom yang berisi ciri yang diamati, mis. Genre","Warna tabel"],1,"Variabel adalah ciri yang diamati dan datanya tersusun dalam kolom."],
+["Grafik terbaik untuk membandingkan jumlah antarkategori adalah…",["Diagram batang","Diagram garis","Diagram lingkaran"],0,"Batang memudahkan membandingkan tinggi tiap kategori."],
+["Perubahan suhu setiap jam sepanjang hari paling tepat ditampilkan dengan…",["Diagram lingkaran","Diagram batang","Diagram garis"],2,"Garis menunjukkan tren perubahan dari waktu ke waktu."],
+["Diagram lingkaran tepat dipakai ketika…",["Menunjukkan bagian terhadap keseluruhan","Menunjukkan perubahan waktu","Data lebih dari 15 kategori"],0,"Lingkaran menampilkan proporsi; jumlah totalnya 100%."],
+["Pada diagram batang genre buku, batang tertinggi menunjukkan…",["Genre paling banyak dipilih","Genre paling sedikit dipilih","Rata-rata semua genre"],0,"Tinggi batang mewakili nilai; batang tertinggi = nilai terbesar."],
+["Dari tabel genre buku, berapa murid yang disurvei seluruhnya?",["30","35","40"],1,"12 + 9 + 5 + 3 + 6 = 35 murid."],
+["Kesimpulan yang baik dari sebuah grafik harus…",["Didukung angka dari data","Berdasarkan dugaan saja","Tidak menyebut data"],0,"Kesimpulan yang kuat selalu menyebut angka atau fakta dari grafik."],
+["Agar grafik mudah dipahami, unsur yang harus ada adalah…",["Judul, label atau legenda, serta satuan yang sesuai","Hanya warna menarik","Hanya angka"],0,"Judul, label atau legenda, dan satuan yang sesuai membantu pembaca memahami grafik tanpa penjelasan lisan."]];
+var PG=[["Membandingkan jumlah murid tiap ekstrakurikuler","bar"],["Perubahan suhu kota selama satu minggu","line"],["Proporsi pengeluaran uang saku untuk tiap kebutuhan","pie"]];
+var NM={bar:"Diagram batang",line:"Diagram garis",pie:"Diagram lingkaran"};
+var R={pg:{},kv:{},ref:["","",""],tf:["","","",""],sk:"",checked:false,studio:{ds:"genre",ct:"bar",jd:""}};
+try{var o=JSON.parse(localStorage.getItem("datamudah"));if(o){
+if(Array.isArray(o.tf))R.tf=R.tf.map(function(v,i){return typeof o.tf[i]==="string"?o.tf[i]:v});
+if(Array.isArray(o.ref))R.ref=R.ref.map(function(v,i){return typeof o.ref[i]==="string"?o.ref[i]:v});
+if(o.pg&&typeof o.pg==="object")PG.forEach(function(q,i){if(Object.prototype.hasOwnProperty.call(NM,o.pg[i]))R.pg[i]=o.pg[i]});
+if(o.kv&&typeof o.kv==="object")KV.forEach(function(q,i){if(Number.isInteger(o.kv[i])&&o.kv[i]>=0&&o.kv[i]<q[1].length)R.kv[i]=o.kv[i]});
+R.checked=o.checked===true;if(R.checked){var score=KV.filter(function(q,i){return R.kv[i]===q[2]}).length;R.sk=score+"/"+KV.length+" ("+Math.round(score/KV.length*100)+"%)";}
+if(o.studio&&Object.prototype.hasOwnProperty.call(DS,o.studio.ds)&&Object.prototype.hasOwnProperty.call(NM,o.studio.ct)){R.studio={ds:o.studio.ds,ct:o.studio.ct,jd:typeof o.studio.jd==="string"?o.studio.jd:""}}
+}}catch(e){}
+function sv(){try{localStorage.setItem("datamudah",JSON.stringify(R))}catch(e){}}
+function csv(d){return [d.k+","+d.v].concat(d.L.map(function(l,i){return l+","+d.V[i]})).join("\n")}
+function cp(t,id){var e=document.getElementById(id);function fb(){e.innerHTML='<textarea readonly onfocus="this.select()">'+esc(t)+'</textarea><span class="mu">Tekan dan salin teks di atas.</span>'}try{navigator.clipboard.writeText(t).then(function(){e.textContent="Tersalin ke papan klip."},fb)}catch(x){fb()}}
+function lap(){return "LAPORAN DATAMUDAH\nSkor kuis: "+(R.sk||"belum dikerjakan")+"\n\nBaca dan Tafsirkan:\n"+R.tf.map(function(a,i){return (i+1)+". "+a}).join("\n")+"\n\nRefleksi:\n"+R.ref.map(function(a,i){return (i+1)+". "+a}).join("\n")}
+function pages(){return{
+beranda:'<div class="card hero"><h2>Selamat datang di DataMudah</h2><p>Mari belajar menyajikan data agar mudah dibaca dan dipahami.</p><h3>Tujuan belajar</h3><ul><li>Memilih jenis grafik yang sesuai.</li><li>Membuat grafik dari dataset sederhana.</li><li>Menuliskan minimal dua kesimpulan yang didukung data.</li></ul><h3>Alur belajar</h3><div class="steps"><span><b>1</b>Kenali Data</span><span><b>2</b>Pilih Grafik</span><span><b>3</b>Buat Visualisasi</span><span><b>4</b>Baca dan Tafsirkan</span><span><b>5</b>Kuis dan Refleksi</span></div><button onclick="go(\'kenali\')">Mulai</button></div>',
+kenali:'<div class="card"><h2>Kenali Data</h2><p><b>Data</b> adalah fakta yang dikumpulkan, mis. hasil survei. <b>Tabel</b> menyusun data dalam baris dan kolom. <b>Variabel</b> adalah ciri yang diamati (kolom), dan <b>nilai</b> adalah isinya.</p><h3>Dataset: '+DS.genre.n+'</h3>'+tbl(DS.genre)+'<h3>Pertanyaan pemantik</h3><ol><li>Genre apa paling banyak dipilih?</li><li>Berapa murid yang disurvei seluruhnya?</li><li>Variabel apa saja pada tabel ini?</li></ol><p class="mu">Data bersifat simulasi tanpa data pribadi murid.</p><button class="alt" onclick="cp(csv(DS.genre),\'cb\')">Salin data (CSV)</button><div id="cb" class="cp mu"></div><p class="mu">Tempel hasil salinan ke Google Sheets untuk praktik.</p><button class="alt" onclick="go(\'beranda\')">Beranda</button> <button onclick="go(\'pilih\')">Lanjut</button></div>',
+pilih:'<div class="card"><h2>Pilih Grafik</h2><div class="row"><div><b>Diagram batang</b><br><span class="mu">Membandingkan kategori.</span></div><div><b>Diagram garis</b><br><span class="mu">Menunjukkan perubahan.</span></div><div><b>Diagram lingkaran</b><br><span class="mu">Menunjukkan proporsi.</span></div></div></div><div class="card"><h3>Latihan: pilih grafik yang paling sesuai</h3>'+PG.map(function(q,i){return '<div style="margin:12px 0"><p><b>'+(i+1)+'.</b> '+q[0]+'</p><div class="row">'+["bar","line","pie"].map(function(t){return '<button class="alt" onclick="pk('+i+',\''+t+'\')">'+NM[t]+'</button>'}).join('')+'</div><div id="pf'+i+'"></div></div>'}).join('')+'<button class="alt" onclick="go(\'kenali\')">Kembali</button> <button onclick="go(\'buat\')">Lanjut</button></div>',
+buat:'<div class="card"><h2>Buat Visualisasi</h2><p>Gunakan studio di bawah untuk membuat grafik dari dataset. Untuk praktik lanjutan, tiru langkah ini di Google Sheets.</p><div class="row"><select id="ds" aria-label="Pilih dataset" onchange="rs()">'+Object.keys(DS).map(function(k){return '<option value="'+k+'">'+DS[k].n+'</option>'}).join('')+'</select><select id="ct" aria-label="Pilih jenis grafik" onchange="rs()"><option value="bar">Diagram batang</option><option value="line">Diagram garis</option><option value="pie">Diagram lingkaran</option></select></div><input type="text" id="jd" maxlength="100" aria-label="Judul grafik" placeholder="Tulis judul grafik" oninput="rs()"><div id="stv" style="margin-top:10px"></div><div id="stf" class="fb"></div></div><div class="card"><h3>Langkah di Google Sheets</h3><ol><li>Buka dataset dan buat salinan (Berkas →Buat salinan).</li><li>Blok data tanpa baris total.</li><li>Pilih Sisipkan →Diagram.</li><li>Pilih jenis grafik, lalu atur judul dan label sumbu.</li></ol><button class="alt" onclick="go(\'pilih\')">Kembali</button> <button onclick="go(\'tafsir\')">Lanjut</button></div>',
+tafsir:'<div class="card"><h2>Baca dan Tafsirkan</h2>'+chart("bar",DS.genre,DS.genre.n)+'<ol>'+["Genre apa yang tertinggi dan terendah? Berapa nilainya?","Berapa selisih genre tertinggi dan terendah?","Genre apa yang kurang diminati? Apa dugaan sebabnya?","Tulis dua kesimpulan yang didukung data."].map(function(q,i){return '<li style="margin:10px 0">'+q+'<textarea oninput="R.tf['+i+']=this.value;sv()">'+esc(R.tf[i])+'</textarea></li>'}).join('')+'</ol><div class="fb">Tips: sebut angka dari grafik pada setiap kesimpulan.</div><p><button class="alt" onclick="go(\'buat\')">Kembali</button> <button onclick="go(\'kuis\')">Lanjut</button></p></div>',
+kuis:'<div class="card"><h2>Kuis dan Refleksi</h2><div id="qz"></div><button id="kb" onclick="kk()">Periksa jawaban</button><div id="ks" class="fb" style="display:none"></div></div><div class="card"><h3>Refleksi</h3>'+["Apa yang paling saya pahami hari ini?","Bagian mana yang masih sulit?","Bagaimana saya akan memakai grafik dalam kehidupan sehari-hari?"].map(function(q,i){return '<p>'+q+'<textarea oninput="R.ref['+i+']=this.value;sv()">'+esc(R.ref[i])+'</textarea></p>'}).join('')+'<button onclick="cp(lap(),\'lp\')">Salin laporan untuk guru</button><div id="lp" class="cp mu">Jawaban disimpan di browser ini jika penyimpanan lokal tersedia. Salin laporan lalu kirim ke guru.</div></div>'}}
+function pk(i,t){var ok=t==PG[i][1];R.pg[i]=t;sv();document.getElementById("pf"+i).innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"Tepat! ":"Belum tepat. ")+"Jawaban yang sesuai: "+NM[PG[i][1]]+".</div>"}
+function rs(){var d=DS[document.getElementById("ds").value],t=document.getElementById("ct").value,j=document.getElementById("jd").value.trim();
+R.studio={ds:document.getElementById("ds").value,ct:t,jd:document.getElementById("jd").value};sv();
+ document.getElementById("stv").innerHTML=chart(t,d,j||d.n);
+var tips=[],good=0;if(!j){tips.push("Tulis judul grafik sendiri.")}else good++;
+if(d.k=="Hari"&&t!="line")tips.push("Data berurutan waktu lebih tepat dengan diagram garis.");else if(d.k!="Hari"&&t=="line")tips.push("Data kategori tidak berurutan, lebih tepat batang atau lingkaran.");else good++;
+if(t=="pie"&&d.L.length>5)tips.push("Terlalu banyak bagian untuk diagram lingkaran.");else good++;
+document.getElementById("stf").innerHTML=good==3?'<span class="ok">Grafik sudah baik: judul ada dan jenis grafik sesuai data.</span>':tips.join("<br>")}
+function clearScore(){R.checked=false;R.sk="";sv();document.getElementById("ks").style.display="none";KV.forEach(function(q,i){document.getElementById("qf"+i).textContent=""})}
+function choose(i,j){R.kv[i]=j;clearScore()}
+function kk(){var s=0,n=KV.length;KV.forEach(function(q,i){var o=document.querySelector('input[name=q'+i+']:checked');if(o&&+o.value==q[2])s++;document.getElementById("qf"+i).innerHTML=o?(+o.value==q[2]?'<span class="ok">Benar. </span>':'<span class="no">Kurang tepat. </span>')+q[3]:'<span class="no">Belum dijawab. </span>'+q[3]});var e=document.getElementById("ks");R.sk=s+"/"+n+" ("+Math.round(s/n*100)+"%)";R.checked=true;sv();e.style.display="block";e.textContent="Skor: "+s+" dari "+n+" ("+Math.round(s/n*100)+"%). "+(s/n>=.75?"Capaian memenuhi target (≥ 75%).":"Pelajari lagi umpan balik di atas, lalu coba kembali.")}
+function go(h){location.hash=h}
+function draw(){var h=(location.hash||"#beranda").slice(1);if(!P.some(function(p){return p[0]==h}))h="beranda";
+document.getElementById("nav").innerHTML=P.map(function(p,i){return '<a href="#'+p[0]+'"'+(p[0]==h?' class="on" aria-current="page"':'')+'><i>'+(i||'⌂')+'</i>'+p[1]+'</a>'}).join('');
+document.getElementById("app").innerHTML=pages()[h];window.scrollTo(0,0);
+if(h=="pilih")PG.forEach(function(q,i){if(R.pg[i])pk(i,R.pg[i])});
+ if(h=="buat"){document.getElementById("ds").value=R.studio.ds;document.getElementById("ct").value=R.studio.ct;document.getElementById("jd").value=R.studio.jd;rs();}
+if(h=="kuis"){document.getElementById("qz").innerHTML=KV.map(function(q,i){return '<p><b>'+(i+1)+'.</b> '+q[0]+'</p>'+q[1].map(function(o,j){return '<label class="op"><input type="radio" name="q'+i+'" value="'+j+'" onchange="choose('+i+','+j+')"'+(R.kv[i]===j?' checked':'')+'> '+o+'</label>'}).join('')+'<div id="qf'+i+'" class="mu"></div>'}).join('');if(R.checked)kk();}}
+window.addEventListener("hashchange",draw);draw();
+</script></body></html>
